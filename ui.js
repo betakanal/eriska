@@ -1,5 +1,5 @@
 const {icons,imgs,mark,shapes}=assets,bridge=window.Android,names=['lafix','ratko','heroku'],el=id=>document.getElementById(id),main=document.querySelector('main'),pref=el('options')
-let state={online:true,ready:[],status:'Устанавливаем зависимости',detail:'rust 1:1.85.1-1 скачивается…',percent:62,network:'Wi-Fi',minutes:134,history:'Макет рабочего экрана',log:'eriska 0.2.29-alpha · сборка 33\nЮзербот: lafix\nСтадия: Устанавливаем зависимости\nДетали: rust 1:1.85.1-1 скачивается…\n\n--- события ---\nЗапускаем Arch Linux\nНастраиваем ключи Arch Linux\nУстанавливаем Python и Git\n\n--- вывод процесса ---\n:: Synchronizing package databases...\ncore downloading...\nextra downloading...\n:: Starting full system upgrade...\nresolving dependencies...',palette:'#ccbaff,#ffb6c9,#8ee5c9'},scene=1,choice=0,last='',shownCrash='',timer,auto=true,motion=true,logOpen=false
+let state={online:true,ready:[],status:'Устанавливаем зависимости',detail:'rust 1:1.85.1-1 скачивается…',percent:62,network:'Wi-Fi',minutes:134,history:'Макет рабочего экрана',log:'eriska 0.2.30-alpha · сборка 34\nЮзербот: lafix\nСтадия: Устанавливаем зависимости\nДетали: rust 1:1.85.1-1 скачивается…\n\n--- события ---\nЗапускаем Arch Linux\nНастраиваем ключи Arch Linux\nУстанавливаем Python и Git\n\n--- вывод процесса ---\n:: Synchronizing package databases...\ncore downloading...\nextra downloading...\n:: Starting full system upgrade...\nresolving dependencies...',palette:'#ccbaff,#ffb6c9,#8ee5c9'},scene=1,choice=0,last='',shownCrash='',timer,auto=true,motion=true,logOpen=false
 const ic=k=>icons[k]||'',img=i=>'<img alt="" src="'+imgs[i]+'">',tag=(k,t)=>'<span class="tag">'+ic(k)+t+'</span>'
 function theme(){
  let colors=auto&&state.palette?state.palette.split(','):['#ccbaff','#ffb6c9','#8ee5c9']
@@ -220,7 +220,7 @@ function releaseCard(){
  if(!state.updateVersion||![1,3].includes(scene)){if(card)card.remove();return}
  if(!card){
   card=document.createElement('div');card.id='release'
-  card.innerHTML='<div><b>Вышло обновление</b><small></small></div><md-filled-button>Обновиться</md-filled-button>'
+  card.innerHTML='<div class="releaseInfo">'+ic('download')+'<div><b>Вышло обновление</b><small aria-live="polite"></small></div></div><md-filled-button>Обновиться</md-filled-button>'
   card.querySelector('md-filled-button').onclick=()=>bridge.updateApp()
   push.prepend(card)
  }

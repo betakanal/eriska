@@ -65,7 +65,9 @@
 .mirrorSheet .sheet-actions{justify-content:space-between}
 .mirrorSheet md-filled-button{flex-shrink:0}
 
-#release{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--tint);border-radius:22px;padding:14px;text-align:left;flex-wrap:wrap}
-#release small{display:block;margin-top:4px;color:var(--a)}
-#release md-filled-button{width:auto;margin:0}
+#release{display:grid;gap:14px;background:var(--surface);border:1px solid var(--tint);border-radius:24px;padding:16px;text-align:left;margin-bottom:18px}
+.releaseInfo{display:flex;align-items:center;gap:12px;font-size:16px;line-height:1.35;overflow-wrap:anywhere}
+.releaseInfo svg{color:var(--a);background:var(--tint);border-radius:16px;padding:10px;width:42px;height:42px;flex:none}
+#release small{display:block;margin-top:4px;color:var(--muted);font-size:13px}
+#release md-filled-button{width:100%;margin:0;--md-filled-button-container-height:48px}
 .sheet-log .asciiArt{display:block;white-space:pre;overflow-x:auto;overflow-wrap:normal;line-height:1.02;font-family:monospace;font-variant-ligatures:none;color:var(--a);margin:12px 0;letter-spacing:0}

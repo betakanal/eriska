@@ -19,8 +19,12 @@ await p.locator('#network').waitFor()
 await p.evaluate(()=>{a.lines='start from bot';a.history='not bot'})
 const labels=await p.locator('.action').allTextContents()
 if(labels.join(',')!=='Терминал,Журнал запуска')throw Error(labels)
-await p.evaluate(()=>a.updateVersion='0.2.29-alpha')
+await p.evaluate(()=>a.updateVersion='0.2.30-alpha')
 await p.locator('#release md-filled-button').click()
+if(!await p.evaluate(()=>{
+ const r=document.querySelector('#release'),next=r.nextElementSibling
+ return next.getBoundingClientRect().top-r.getBoundingClientRect().bottom>=16 && r.scrollWidth<=r.clientWidth
+}))throw Error('release spacing')
 if(!await p.evaluate(()=>window.install))throw Error('update')
 await p.locator('.action').first().click()
 if(!await p.evaluate(()=>window.opened))throw Error('terminal')
