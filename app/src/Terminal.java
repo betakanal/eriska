@@ -71,6 +71,10 @@ final class Terminal extends Dialog {
  public final class Shell {
   @JavascriptInterface public String color(){return String.format(java.util.Locale.ROOT,"#%06x",accent&0xffffff);}
   @JavascriptInterface public void close(){activity.runOnUiThread(Terminal.this::dismiss);}
+  @JavascriptInterface public boolean motion(){
+   return android.animation.ValueAnimator.areAnimatorsEnabled()
+       && activity.getSharedPreferences("host",0).getBoolean("motion",true);
+  }
   @JavascriptInterface public void reset(){activity.runOnUiThread(()->{dismiss();activity.openTerminal();});}
   @JavascriptInterface public void keyboard(){web.post(()->{
    web.requestFocus();activity.getSystemService(InputMethodManager.class).showSoftInput(web,InputMethodManager.SHOW_IMPLICIT);

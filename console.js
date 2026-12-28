@@ -28,3 +28,15 @@ el('state').textContent='Arch Linux · Bash'
 document.documentElement.style.setProperty('--accent',Shell.color())
 Shell.start()
 resize()
+
+if(Shell.motion() && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const enter=(node,from,duration,delay=0)=>node.animate(
+  [{opacity:0,transform:from},{opacity:1,transform:'none'}],
+  {duration,delay,easing:'cubic-bezier(.2,0,0,1)',fill:'backwards'}
+ )
+ enter(document.querySelector('header i'),'scale(.72) rotate(-12deg)',340)
+ enter(document.querySelector('header div'),'translateX(-12px)',310,35)
+ enter(el('more'),'translateY(-8px)',250,65)
+ enter(el('exit'),'translateY(-8px)',250,90)
+ enter(el('screen'),'translateY(22px)',380,55)
+}
