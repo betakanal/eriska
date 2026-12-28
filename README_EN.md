@@ -1,6 +1,6 @@
 <p align="center"><a href="https://t.me/zewilar"><img src="https://img.shields.io/badge/Owner-%40zewilar-545a92?style=flat&labelColor=3c4279" alt="Owner %40zewilar"></a> <img src="https://img.shields.io/badge/Android-11%2B-5862c4?style=flat&labelColor=3c4279" alt="Android 11%2B"> <img src="https://img.shields.io/badge/UI-Material%203-545a92?style=flat&labelColor=3c4279" alt="UI Material%203"> <a href="https://github.com/betakanal/eriska/releases/latest"><img src="https://img.shields.io/github/v/release/betakanal/eriska?label=Release&color=5862c4&labelColor=3c4279" alt="Release"></a></p>
 
-<p align="center"><img src="docs/logo.svg" width="96" alt="eriska"></p>
+<p align="center"><img src="docs/intro.svg" width="288" alt="eriska"></p>
 
 <p align="center"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/en-hero-mobile-dark.svg"><source media="(max-width: 600px)" srcset="docs/en-hero-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/en-hero-dark.svg"><img src="docs/en-hero-light.svg" width="840" alt="eriska · Android"></picture></p>
 
