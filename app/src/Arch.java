@@ -262,8 +262,8 @@ final class Arch {
   try(InputStream in=owner.getAssets().open("start.sh")){Files.copy(in,script.toPath(),StandardCopyOption.REPLACE_EXISTING);}
   return start(bot,false);
  }
- Process terminal(String bot)throws Exception{
-  return start(bot,true);
+ Process terminal()throws Exception{
+  return start("",true);
  }
  private Process start(String bot,boolean console)throws Exception{
   String dir=owner.getApplicationInfo().nativeLibraryDir;
@@ -287,8 +287,7 @@ final class Arch {
    File relay=new File(base,"console.py");
    try(InputStream in=owner.getAssets().open("console.py")){Files.copy(in,relay.toPath(),StandardCopyOption.REPLACE_EXISTING);}
    cmd.addAll(cmd.indexOf("-w"),Arrays.asList("-b",relay+":/eriska-console.py"));
-   Collections.addAll(cmd,"HISTFILE=/dev/null","/bin/bash","--noprofile","--norc","-c",
-    "cd /root/"+bot+" || exit 1; source .venv/bin/activate || exit 1; exec python -u /eriska-console.py");
+   Collections.addAll(cmd,"HISTFILE=/dev/null","/usr/bin/python","-u","/eriska-console.py");
   }
   pb.directory(base);pb.redirectErrorStream(true);
   Map<String,String> env=pb.environment();

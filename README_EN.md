@@ -30,7 +30,7 @@ Get your API ID and API Hash from [my.telegram.org](https://my.telegram.org). **
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/en-terminal-dark.svg"><img src="docs/en-terminal-light.svg" width="840" alt="terminal"></picture></p>
 
-**Terminal** opens Bash inside the userbot folder. Use arrows, Tab, Esc, Ctrl+C and text zoom. Closing the terminal keeps the bot running. **Startup log** shows process output. Review logs before sharing.
+**Terminal** opens Bash in the Arch Linux home directory (`/root`). Tap the terminal for two rows of keys. Use arrows, Tab, Esc, Ctrl+C and text zoom. Closing the terminal keeps the bot running. **Startup log** shows process output. Review logs before sharing.
 
 <a id="update"></a>
 

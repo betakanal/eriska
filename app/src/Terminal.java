@@ -19,7 +19,7 @@ final class Terminal extends Dialog {
  private final Semaphore frames=new Semaphore(8);
  private volatile java.lang.Process child;
  private volatile boolean closed;
- private boolean started;
+ private boolean started,imeVisible;
  Terminal(Main a,Host h,int color){
   super(a,android.R.style.Theme_Material_NoActionBar);
   activity=a;host=h;accent=color;
@@ -27,11 +27,16 @@ final class Terminal extends Dialog {
   w.setDecorFitsSystemWindows(false);w.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
   FrameLayout safe=new FrameLayout(a);
   safe.setBackgroundColor(0xff000000);
+  web=new WebView(a);
   safe.setOnApplyWindowInsetsListener((v,insets)->{
    android.graphics.Insets b=insets.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout()|WindowInsets.Type.ime());
-   v.setPadding(b.left,b.top,b.right,b.bottom);return WindowInsets.CONSUMED;
+   v.setPadding(b.left,b.top,b.right,b.bottom);
+   boolean visible=insets.isVisible(WindowInsets.Type.ime());
+   if(imeVisible&&!visible&&!closed)web.evaluateJavascript("window.hideKeys && window.hideKeys()",null);
+   imeVisible=visible;
+   return WindowInsets.CONSUMED;
   });
-  web=new WebView(a);web.setBackgroundColor(0xff000000);
+  web.setBackgroundColor(0xff000000);
   WebSettings cfg=web.getSettings();cfg.setJavaScriptEnabled(true);
   cfg.setAllowFileAccess(false);cfg.setAllowContentAccess(false);cfg.setBlockNetworkLoads(true);
   web.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS);
@@ -64,7 +69,6 @@ final class Terminal extends Dialog {
   });}catch(RejectedExecutionException ignored){}
  }
  public final class Shell {
-  @JavascriptInterface public String name(){return Host.ids[host.which];}
   @JavascriptInterface public String color(){return String.format(java.util.Locale.ROOT,"#%06x",accent&0xffffff);}
   @JavascriptInterface public void close(){activity.runOnUiThread(Terminal.this::dismiss);}
   @JavascriptInterface public void reset(){activity.runOnUiThread(()->{dismiss();activity.openTerminal();});}
@@ -76,7 +80,7 @@ final class Terminal extends Dialog {
    started=true;
    writes.execute(()->{
     try{
-     child=new Arch(host).terminal(name());
+     child=new Arch(host).terminal();
      if(closed){child.destroy();return;}
      new Thread(Terminal.this::read,"TerminalReader").start();
     }catch(Exception e){activity.toast("Не удалось запустить Bash");}
